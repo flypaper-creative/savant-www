@@ -1,0 +1,86 @@
+import * as THREE from 'three';
+
+import { loadUniverse }
+from '../loaders/UniverseLoader';
+
+import { ExplosionVideoInstance }
+from '../video/ExplosionVideoInstance';
+
+import { buildOutpaintShell }
+from '../video/ExplosionOutpaintShell';
+
+export class BigBangCompositionRoot {
+
+  scene: THREE.Scene;
+
+  camera: THREE.PerspectiveCamera;
+
+  renderer: THREE.WebGLRenderer;
+
+  constructor(
+    canvas: HTMLCanvasElement
+  ) {
+
+    this.scene =
+      new THREE.Scene();
+
+    this.camera =
+      new THREE.PerspectiveCamera(
+        60,
+        window.innerWidth /
+        window.innerHeight,
+        0.1,
+        50000
+      );
+
+    this.camera.position.z =
+      200;
+
+    this.renderer =
+      new THREE.WebGLRenderer({
+        canvas,
+        antialias:true
+      });
+
+    this.renderer.setSize(
+      window.innerWidth,
+      window.innerHeight
+    );
+  }
+
+  async initialize() {
+
+    loadUniverse(
+      this.scene
+    );
+
+    const explosion =
+      new ExplosionVideoInstance();
+
+    await explosion.start();
+
+    const shell =
+      buildOutpaintShell(
+        explosion.texture
+      );
+
+    this.scene.add(
+      shell
+    );
+
+    this.animate();
+  }
+
+  animate = () => {
+
+    requestAnimationFrame(
+      this.animate
+    );
+
+    this.renderer.render(
+      this.scene,
+      this.camera
+    );
+  };
+
+}

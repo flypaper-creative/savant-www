@@ -1,0 +1,242 @@
+import * as THREE from 'three';
+
+import {
+  ExplosionVideoInstance
+}
+from '../video/ExplosionVideoInstance';
+
+import {
+  buildOutpaintShell
+}
+from '../video/ExplosionOutpaintShell';
+
+import {
+  ExplosionOutpaintStack
+}
+from '../outpaint/ExplosionOutpaintStack';
+
+import {
+  buildNebulaField
+}
+from '../environment/CinematicNebulaField';
+
+import {
+  buildStarDust
+}
+from '../environment/CinematicStarDust';
+
+
+
+import {
+  CosmicShockwaveField
+}
+from '../shockwaves/CosmicShockwaveField';
+
+import {
+  buildPlasmaFilamentNetwork
+}
+from '../environment/PlasmaFilamentNetwork';
+
+import {
+  buildGodRayVolume
+}
+from '../environment/GodRayVolume';
+
+import {
+  buildCosmicBackground
+}
+from '../environment/CosmicBackgroundGradient';
+
+
+
+import {
+  buildRelativisticStreams
+}
+from '../particles/RelativisticParticleStreams';
+
+import {
+  buildStellarNurseryClouds
+}
+from '../environment/StellarNurseryClouds';
+
+import {
+  buildLensField
+}
+from '../lensing/GravitationalLensField';
+
+
+
+import {
+  createPipeline
+}
+from '../postfx/CinematicPipeline';
+
+import {
+  AnimatedShockwaveField
+}
+from '../shockwaves/AnimatedShockwaveField';
+
+import {
+  updateFlythrough
+}
+from '../camera/CinematicFlythrough';
+
+export class BigBangCompositionRoot {
+
+  scene;
+  camera;
+
+  renderer;
+
+  composer:any;
+
+  shockwaves:any;
+
+  clock =
+    new THREE.Clock();
+
+
+  constructor(
+    canvas:HTMLCanvasElement
+  ) {
+
+    this.scene =
+      new THREE.Scene();
+
+    this.camera =
+      new THREE.PerspectiveCamera(
+        60,
+        window.innerWidth /
+        window.innerHeight,
+        0.1,
+        100000
+      );
+
+    this.camera.position.z =
+      200;
+
+    this.renderer =
+      new THREE.WebGLRenderer({
+        canvas,
+        antialias:true
+      });
+
+
+    this.renderer.setPixelRatio(
+      Math.min(
+        window.devicePixelRatio,
+        2
+      )
+    );
+
+    this.renderer.setSize(
+
+      window.innerWidth,
+      window.innerHeight
+    );
+  }
+
+  async initialize() {
+
+    const explosion =
+      new ExplosionVideoInstance();
+
+    await explosion.start();
+
+    this.scene.add(
+      buildOutpaintShell(
+        explosion.texture
+      )
+    );
+
+    this.scene.add(
+      new ExplosionOutpaintStack().root
+    );
+
+    this.scene.add(
+      buildNebulaField()
+    );
+
+    this.scene.add(
+      buildStarDust()
+    );
+
+    this.scene.add(
+      buildCosmicBackground()
+    );
+
+    this.scene.add(
+      buildGodRayVolume()
+    );
+
+    this.scene.add(
+      buildPlasmaFilamentNetwork()
+    );
+
+    this.scene.add(
+      new CosmicShockwaveField().root
+    );
+
+
+    this.scene.add(
+      buildRelativisticStreams()
+    );
+
+    this.scene.add(
+      buildStellarNurseryClouds()
+    );
+
+    this.scene.add(
+      buildLensField()
+    );
+
+
+    this.shockwaves =
+      new AnimatedShockwaveField();
+
+    this.scene.add(
+      this.shockwaves.root
+    );
+
+    this.composer =
+      createPipeline(
+        this.renderer,
+        this.scene,
+        this.camera
+      );
+
+    this.animate();
+
+
+  }
+
+  animate = () => {
+
+    requestAnimationFrame(
+      this.animate
+    );
+
+
+    const t =
+      this.clock.getElapsedTime();
+
+    this.shockwaves.update(
+      t
+    );
+
+    updateFlythrough(
+      this.camera,
+      t
+    );
+
+    this.composer.render();
+
+    return;
+
+    this.renderer.render(
+
+      this.scene,
+      this.camera
+    );
+  };
+}

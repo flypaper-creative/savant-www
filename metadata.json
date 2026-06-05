@@ -1,0 +1,6 @@
+{
+  "name": "Savant Core",
+  "description": "Quantum Cockpit Experience and interactive space flight simulation featuring fluid 3D animations, custom optics, and real-time audio telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

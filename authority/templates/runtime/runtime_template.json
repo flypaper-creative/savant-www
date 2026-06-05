@@ -1,0 +1,10 @@
+{
+  "id":"runtime_template",
+  "kind":"template",
+  "extends":[
+    "universal_template"
+  ],
+  "masks":[
+    "runtime_mask"
+  ]
+}

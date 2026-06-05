@@ -1,0 +1,21 @@
+rm() {
+  echo
+  echo "[SAVANT GUARD]"
+  echo "rm disabled"
+  echo "use savant-delete"
+  echo
+}
+
+savant-delete() {
+
+  local TARGET="$1"
+
+  if [ -z "${TARGET:-}" ]; then
+    echo "missing target"
+    return 1
+  fi
+
+  /root/savant-www/.savant/protect.sh
+
+  command rm -rf "$TARGET"
+}

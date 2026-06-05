@@ -1,0 +1,12 @@
+{
+  "id":"document_template",
+  "kind":"template",
+  "extends":[
+    "universal_template"
+  ],
+  "masks":[
+    "readme_mask",
+    "canon_mask",
+    "context_mask"
+  ]
+}

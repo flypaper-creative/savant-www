@@ -1,0 +1,18 @@
+{
+  "id":"universal_template",
+  "kind":"template",
+  "version":"1.0.0",
+  "extends":[],
+  "slots":[
+    "instance",
+    "mask",
+    "dna",
+    "lineage",
+    "provenance",
+    "dependencies",
+    "segues",
+    "generated",
+    "extensions",
+    "future_extensions"
+  ]
+}

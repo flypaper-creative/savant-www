@@ -1,0 +1,10 @@
+{
+  "id":"projection_template",
+  "kind":"template",
+  "extends":[
+    "universal_template"
+  ],
+  "masks":[
+    "projection_mask"
+  ]
+}
